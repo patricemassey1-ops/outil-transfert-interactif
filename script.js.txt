@@ -1,0 +1,27 @@
+// Autorise le dépôt sur la zone cible
+function allowDrop(ev) {
+    ev.preventDefault();
+}
+
+// Enregistre l'ID du joueur déplacé
+function drag(ev) {
+    ev.dataTransfer.setData("text", ev.target.id);
+}
+
+// Gère le dépôt du joueur dans la nouvelle colonne
+function drop(ev) {
+    ev.preventDefault();
+    var data = ev.dataTransfer.getData("text");
+    var player = document.getElementById(data);
+    
+    // Vérifie si la cible est une colonne (sinon cherche le parent colonne)
+    let target = ev.target;
+    if (!target.classList.contains('column')) {
+        target = target.closest('.column');
+    }
+    
+    if (target) {
+        target.appendChild(player);
+        console.log("Joueur transféré vers : " + target.querySelector('h2').innerText);
+    }
+}

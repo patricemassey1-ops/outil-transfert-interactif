@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Outil de Transfert Interactif</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Colonne 1 : Effectif Actuel -->
+        <div class="column" id="current-squad" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <h2>Effectif Actuel</h2>
+            <div class="player" id="p1" draggable="true" ondragstart="drag(event)">Kylian Mbappé</div>
+            <div class="player" id="p2" draggable="true" ondragstart="drag(event)">Antoine Griezmann</div>
+            <div class="player" id="p3" draggable="true" ondragstart="drag(event)">Ousmane Dembélé</div>
+        </div>
+
+        <!-- Colonne 2 : Liste de Transfert -->
+        <div class="column" id="transfer-list" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <h2>Liste de Transfert</h2>
+            <!-- Les joueurs seront glissés ici -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
